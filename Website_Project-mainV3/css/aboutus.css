@@ -1,0 +1,355 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Schoolbell&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IM+Fell+Great+Primer:ital@0;1&display=swap');
+@import url('https://fonts.cdnfonts.com/css/tc-chaddlewood');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+@import url('css/sections/hero.css');
+
+/* CSS variables for reusablity across all files (including above imported) */
+:root { 
+  --main-textfont-heads: "Montserrat", sans-serif;
+  --subhead: "Schoolbell", cursive;
+  --parahraphfont: "IM Fell Great Primer", serif;
+  --fer: "TC Chaddlewood", cursive;
+
+  --primary-color: #09893c;
+  --secondary-color: #ffbb06;
+
+  --accent-color: #fcecc3;
+  --accent-color2: #fcc96b;
+  --accent-color3: #064e1f;
+  --black-500: #555555;
+  --gray-100: #888888;
+
+  --color-white: #fff;
+  --color-creamson: #fff0de;
+}
+body{
+  background-color: var(--secondary-color);
+}
+/* Header */
+.head-landing{
+    text-align: center;
+    font-size: large;
+    font-family: var(--subhead  );
+    padding: 2px;
+}
+.head-landing a{
+  text-decoration: none;
+  color:var(--primary-color);
+}
+
+/*Nav Bar*/
+
+.nav-bar{
+    text-align: center;
+    height: auto;
+}
+
+.nav-bar ul{
+    display: flex;
+    justify-content: center;
+    list-style-type: none;
+    background-color:var(--primary-color);
+    padding: 0px;
+    margin: 0px;
+    overflow: hidden;
+}
+
+.nav-bar a{
+    font-family: var(--parahraphfont);
+    color:var(--accent-color);
+    text-decoration: none;
+    background-color:var(--primary-color);
+    padding: 15px;
+    display: block;
+    text-align: center;
+}
+
+
+
+.nav-bar a:hover{
+    background-color:var(--accent-color3);
+
+}
+/* For tablets (width ≤ 768px) */
+@media (max-width: 768px) {
+  .head-landing {
+    font-size: medium;
+    padding: 15px;
+  }
+
+  .nav-bar ul {
+    flex-wrap: wrap;
+  }
+
+  .nav-bar a {
+    padding: 12px 18px;
+    font-size: 0.95rem;
+  }
+}
+
+/* For small screens / mobile (width ≤ 480px) */
+@media (max-width: 480px) {
+  .head-landing {
+    font-size: small;
+    padding: 10px;
+  }
+
+  .nav-bar ul {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav-bar li {
+    float: none;
+    width: 100%;
+  }
+
+  .nav-bar a {
+    width: 100%;
+    padding: 12px;
+    font-size: 0.9rem;
+  }
+}
+
+
+.aboutus {
+  display: flex;
+  flex-direction: row;      /* place them side by side */
+  justify-content: center;  /* center horizontally */
+  align-items: center;      /* align vertically */
+  gap: 10px;                /* space between boxes */
+  flex-wrap: wrap;          /* allows wrapping on smaller screens */
+  width: 100%;           /* ensure it takes full width */
+  min-height: 300px;        /* optional: gives section height */
+  padding: 40px 0;          /* spacing above and below */
+  background-image: url('../images/School.png');
+  
+}
+
+/* Box styling */
+.cartoonimage1, .cartoonimage2 {
+  
+  width: 300px;
+  height: 400px;
+  display: flex;            /* centers any <img> inside */
+  justify-content: center;
+  align-items: center;
+  
+}
+.actualimage1, .actualimage2 {
+  width: 250px;
+  height: 300px;
+  background-color: var(--primary-color); /* white card */
+  border-radius: 15px;                  /* rounded corners */
+  box-shadow: 0 4px 10px var(--secondary-color); /* soft shadow */
+  overflow: hidden;                     /* keeps images inside rounded edges */
+  display: flex;
+  flex-direction: column;               /* allows text below image */
+  justify-content: center;
+  align-items: center;
+  align-content: center;
+  border: 4px solid var(--secondary-color);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Image inside card */
+.actualimage1 img,
+.actualimage2 img {
+  width: 100%;
+  height: 70%;
+  object-fit: cover; /* crop nicely */
+  border-bottom: 4px solid var(--secondary-color);
+}
+
+/* Optional: text below the image */
+.actualimage1 p,
+.actualimage2 p {
+  font-family: var(--parahraphfont);
+  font-size: 1rem;
+  color: var(--secondary-color);
+  text-align: center;
+  margin: 10px;
+}
+.actualimage1 p b,
+.actualimage2 p b{
+  font-family: var(--main-textfont-heads);
+  font-size: .88rem;
+  color: var(--secondary-color);
+  text-align: center;
+  margin: 10px;
+}
+/* Hover effect for interactivity */
+.actualimage1:hover,
+.actualimage2:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* ✅ Responsive Design */
+
+/* For tablets and medium screens */
+@media (max-width: 992px) {
+  .aboutus {
+    flex-direction: row; /* keep side by side until smaller screens */
+    gap: 20px;
+    padding: 30px 0;
+  }
+
+  .cartoonimage1, .cartoonimage2 {
+    width: 250px;
+    height: 350px;
+  }
+
+  .actualimage1, .actualimage2 {
+    width: 220px;
+    height: 280px;
+  }
+
+  .actualimage1 p,
+  .actualimage2 p {
+    font-size: 0.9rem;
+  }
+}
+
+/* For mobile devices (portrait phones) */
+@media (max-width: 600px) {
+  .aboutus {
+    flex-direction: column; /* stack vertically */
+    align-items: center;
+    padding: 20px 0;
+  }
+
+  .cartoonimage1, .cartoonimage2 {
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+  }
+
+  .actualimage1, .actualimage2 {
+    width: 90%;
+    max-width: 280px;
+    height: auto;
+  }
+
+  .actualimage1 img,
+  .actualimage2 img {
+    height: auto;
+  }
+
+  .actualimage1 p,
+  .actualimage2 p {
+    font-size: 0.85rem;
+  }
+}
+
+/* For very small screens (below 400px) */
+@media (max-width: 400px) {
+  .aboutus {
+    padding: 15px 0;
+  }
+
+  .actualimage1, .actualimage2 {
+    width: 95%;
+  }
+
+  .actualimage1 p,
+  .actualimage2 p {
+    font-size: 0.8rem;
+  }
+}
+
+
+.infos{
+  display: flex;
+  flex-direction:column;      /* place them side by side */
+  justify-content: center;  /* center horizontally */
+  align-items: center;      /* align vertically */
+  gap: 0px;                /* space between boxes */
+  flex-wrap: wrap;          /* allows wrapping on smaller screens */
+  width: auto;           /* ensure it takes full width */      /* optional: gives section height */         /* spacing above and below */
+  border-left: 20px solid rgb(236, 199, 150);
+  border-right: 20px solid rgb(122, 106, 85);
+  border-top: 10px solid rgb(236, 199, 150);
+  border-bottom: 10px solid rgb(177, 149, 112);
+  height: 100px;
+  min-height: auto;  
+  background-color: var(--primary-color);
+  overflow: hidden;
+}
+
+
+.infoboard{
+  
+  display: flex;
+  flex-direction: column;      /* place them side by side */
+  justify-content: center;  /* center horizontally */
+  align-items: center;      /* align vertically */
+  gap: 0px;                /* space between boxes */
+  flex-wrap: wrap;          /* allows wrapping on smaller screens */
+  width: 40%;           /* ensure it takes full width */
+  min-height: 100px;        /* optional: gives section height */
+
+}
+
+.infoboard1, .infoboard2 {
+  display: flex;
+  flex-direction: column;     /* ensures content stacks vertically */
+  justify-content: center;
+  align-items: center;
+  
+  text-align: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  word-wrap: break-word;
+  color: white;
+         /* inner space for better readability */
+}
+
+/* Heading styling inside both boxes */
+.infoboard1 h1,
+.infoboard2 h1 {
+  font-family: var(--fer);
+  letter-spacing: 2px;
+  font-size: 1.1rem;
+  margin: 0 0 0 0;          /* small space below the heading */
+}
+
+/* Paragraph styling inside both boxes */
+.infoboard1 p,
+.infoboard2 p {
+  font-family: var(--parahraphfont);
+  letter-spacing: 1px;
+  font-size: 0.9rem;
+  margin: 0px 0;
+  line-height: 1.3;           /* helps the lines breathe */
+  word-break: break-word;     /* ensures long text breaks nicely */
+}
+
+/* Tablets */
+/* On tablets and phones: auto height to fit content */
+@media (max-width: 992px) {
+  .infos {
+    height: auto;        /* allows full content to expand */
+    min-height: fit-content; 
+    overflow: visible;   /* show everything */
+    padding: 20px;       /* optional: adds space around text */
+  }
+
+  .infoboard {
+    width: 90%;          /* ensures proper fit on smaller screens */
+  }
+
+  .infoboard1 h1,
+  .infoboard2 h1 {
+    font-size: 1rem;
+  }
+
+  .infoboard1 p,
+  .infoboard2 p {
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+}
